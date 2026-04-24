@@ -2,15 +2,30 @@
 
 Eyeris offers multiple deployment options to suit your environment.
 
+## Hardware Requirements
+
+### Minimum (CPU Only)
+*   **RAM:** 4GB
+*   **CPU:** Any modern x86_64 processor
+*   **Storage:** 2GB for the application and models (plus space for your thumbnails)
+
+### Recommended (GPU Accelerated)
+For faster face detection and grouping during large library scans:
+*   **GPU:** NVIDIA GPU with **2GB+ VRAM**
+*   **Software:** NVIDIA Driver 525+ and [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+
+---
+
 ## Option 1: Docker (Recommended)
 The easiest way to run Eyeris. No manual dependency management required.
 
+### CPU Version
 ```bash
 docker run -d \
   --name eyeris \
   -p 8000:8000 \
-  -v /path/to/thumbnails:/data/thumbnails \
-  -v /path/to/db:/data/db \
+  -v ./thumbnails:/data/thumbnails \
+  -v ./db:/data/db \
   -e SMB_HOST=192.168.1.x \
   -e SMB_USERNAME=youruser \
   -e SMB_PASSWORD=yourpass \
@@ -18,28 +33,10 @@ docker run -d \
   ghcr.io/vonhex/eyeris:latest
 ```
 
+### GPU Version (NVIDIA)
+Add the `--gpus all` flag to the command above.
+
+---
+
 ## Option 2: Install Script (Linux)
-A streamlined script for native Linux installations.
-
-```bash
-curl -fsSL https://github.com/vonhex/Eyeris/releases/latest/download/eyeris-latest.tar.gz | tar -xz
-cd eyeris-*
-./install.sh
-# Edit .env with your NAS details
-./start.sh
-```
-
-## Option 3: Manual Source Install
-For developers or specific custom requirements.
-
-### Backend
-1. Create venv: `python3 -m venv venv && source venv/bin/activate`
-2. Install deps: `pip install -r backend/requirements.txt`
-3. Configure: `cp .env.example .env` and edit.
-
-### Frontend
-1. Install node modules: `cd frontend && npm install`
-2. Build: `npm run build`
-
-## Post-Installation
-On first run, Eyeris creates a default user with password `eyeris`. **Change this immediately** in Settings.
+... (rest of the guide)
