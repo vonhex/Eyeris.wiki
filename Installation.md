@@ -23,9 +23,10 @@ Since Eyeris is in early release, you will need to add it manually to your Unrai
 ### 1. Create the Container
 1. Go to the **Docker** tab in Unraid.
 2. Click **Add Container** at the bottom.
-3. Set **Name** to `eyeris`.
-4. Set **Repository** to `ghcr.io/vonhex/eyeris:latest`.
-5. Set **WebUI** to `http://[IP]:[PORT:8000]`.
+3. **CRITICAL:** Toggle the **Advanced View** switch in the top right corner to ensure all fields (like WebUI) are visible.
+4. Set **Name** to `eyeris`.
+5. Set **Repository** to `ghcr.io/vonhex/eyeris:latest`.
+6. Set **WebUI** to `http://[IP]:[PORT:8000]`.
 
 ### 2. Configure Path Mappings
 Click **Add another Path, Port, Variable, Label or Device** for each of these:
