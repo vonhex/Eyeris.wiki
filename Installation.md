@@ -34,6 +34,7 @@ Click **Add another Path, Port, Variable, Label or Device** for each of these:
 *   **Path: Media Storage**
     *   Container Path: `/data/images`
     *   Host Path: `/mnt/user/Pictures/` (or your Unassigned Device path like `/mnt/disks/Photos`)
+    *   **Access Mode:** Choose **Read/Write - Slave** if using an Unassigned Device / NAS mount. This ensures the container maintains connection to the mount.
 *   **Path: Thumbnails**
     *   Container Path: `/data/thumbnails`
     *   Host Path: `/mnt/user/appdata/eyeris/thumbnails`
