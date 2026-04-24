@@ -34,9 +34,38 @@ docker run -d \
 ```
 
 ### GPU Version (NVIDIA)
-Add the `--gpus all` flag to the command above.
+Add the `--gpus all` flag to the command above. Eyeris will automatically detect CUDA and switch to GPU processing for face detection.
 
 ---
 
-## Option 2: Install Script (Linux)
-... (rest of the guide)
+## Option 2: Unraid
+If you are using Unraid, the Docker image may appear as an "orphaned" or "stopped" image if you pull it via CLI. This is because Unraid requires a template to manage the container.
+
+### How to Install on Unraid:
+1.  Go to the **Docker** tab in Unraid.
+2.  Click **Add Container** at the bottom.
+3.  Set **Name** to `eyeris`.
+4.  Set **Repository** to `ghcr.io/vonhex/eyeris:latest`.
+5.  Add the following **Path** mappings:
+    *   `/data/thumbnails` -> `/mnt/user/appdata/eyeris/thumbnails`
+    *   `/data/db` -> `/mnt/user/appdata/eyeris/db`
+6.  Add the following **Variables**:
+    *   `SMB_HOST`, `SMB_USERNAME`, `SMB_PASSWORD`, `SMB_SHARES`.
+7.  (Optional) For NVIDIA GPU support:
+    *   Switch to **Advanced View** (top right).
+    *   Add `--gpus all` to the **Extra Parameters** field.
+    *   Add a Variable: `NVIDIA_VISIBLE_DEVICES` = `all`.
+    *   Add a Variable: `NVIDIA_DRIVER_CAPABILITIES` = `all`.
+
+---
+
+## Option 3: Install Script (Linux)
+A streamlined script for native Linux installations.
+
+```bash
+curl -fsSL https://github.com/vonhex/Eyeris/releases/latest/download/eyeris-latest.tar.gz | tar -xz
+cd eyeris-*
+./install.sh
+# Edit .env with your NAS details
+./start.sh
+```
