@@ -18,11 +18,12 @@ For faster face detection and grouping during large library scans:
 
 ## Option 1: Unraid (Easiest Method)
 
-If you use Unraid, the fastest way to install is using the **Docker Compose Manager** plugin.
+Most Unraid users already have their NAS shares or external drives mounted via the **Unassigned Devices** plugin or standard User Shares. In this case, you do **not** need to provide SMB credentials to Eyeris.
 
-1.  Install the **Docker Compose Manager** plugin from Community Apps if you don't have it.
-2.  Go to the **Docker** tab and click **Add New Stack**.
-3.  Name it `eyeris` and paste the following:
+### 1. Setup with Docker Compose Manager
+If you have the **Docker Compose Manager** plugin:
+1. Go to the **Docker** tab and click **Add New Stack**.
+2. Name it `eyeris` and use the following template:
 
 ```yaml
 services:
@@ -34,23 +35,25 @@ services:
     volumes:
       - /mnt/user/appdata/eyeris/thumbnails:/data/thumbnails
       - /mnt/user/appdata/eyeris/db:/data/db
-      - /mnt/user/Pictures:/data/images:ro  # Change to your photo path
+      - /mnt/disks/YOUR_SHARE:/data/images:ro  # Map your Unassigned Device or Share here
     environment:
-      - SMB_HOST=192.168.1.x
-      - SMB_USERNAME=youruser
-      - SMB_PASSWORD=yourpass
-      - SMB_SHARES=photos,media
       - PUID=99       # Unraid nobody user
       - PGID=100      # Unraid users group
     restart: unless-stopped
 ```
-4.  Click **Save** and then **Compose Up**.
+3. Click **Save** and then **Compose Up**.
+
+### 2. Manual GUI Method
+If adding via the standard Unraid Docker GUI:
+1. Set **Repository** to `ghcr.io/vonhex/eyeris:latest`.
+2. **Path Mapping**: Map `/data/images` to your local mount point (e.g., `/mnt/disks/Photos` or `/mnt/user/Pictures`).
+3. **Skip SMB Variables**: You can leave `SMB_HOST`, `SMB_USERNAME`, etc., empty if your files are already mounted to the Unraid OS.
 
 ---
 
-## Option 2: Docker CLI
+## Option 2: Docker CLI (Standard Linux)
 
-The easiest way to run Eyeris on generic Linux or Windows systems. No manual dependency management required.
+The easiest way to run Eyeris on generic Linux or Windows systems using SMB credentials.
 
 ### CPU Version
 ```bash
@@ -71,7 +74,7 @@ Add the `--gpus all` flag to the command above. Eyeris will automatically detect
 
 ---
 
-## Option 3: Install Script (Linux)
+## Option 3: Install Script (Native Linux)
 
 A streamlined script for native Linux installations (Ubuntu, Debian, Fedora).
 
