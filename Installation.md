@@ -38,16 +38,11 @@ Click **Add another Path, Port, Variable, Label or Device** for each of these:
 *   **Path: Thumbnails**
     *   Container Path: `/data/thumbnails`
     *   Host Path: `/mnt/user/appdata/eyeris/thumbnails`
-*   **Path: Database**
+*   **Path: Database (SQLite only)**
     *   Container Path: `/data/db`
     *   Host Path: `/mnt/user/appdata/eyeris/db`
 
-### 3. Configure Port
-*   **Port: Web UI**
-    *   Container Port: `8000`
-    *   Host Port: `8000`
-
-### 4. GPU Acceleration (Optional)
+### 3. GPU Acceleration (Optional)
 If you want to use your GPU for face detection, add the following based on your hardware:
 
 #### NVIDIA Users:
@@ -58,24 +53,30 @@ If you want to use your GPU for face detection, add the following based on your 
 #### Intel / AMD iGPU Users:
 *   **Extra Parameters**: `--device /dev/dri:/dev/dri`
 
+### 4. Database Setup (Choose One)
+
+#### A. Using Built-in SQLite (Default)
+No extra configuration needed. Eyeris will use the `/data/db` path mapped in Step 2.
+
+#### B. Using External MariaDB/MySQL (Recommended)
+Add these Variables to switch from SQLite to an external database:
+*   `DB_HOST` = (Your MariaDB IP)
+*   `DB_PORT` = `3306`
+*   `DB_USER` = (Your DB User)
+*   `DB_PASSWORD` = (Your DB Password)
+*   `DB_NAME` = `eyeris` (Ensure this database exists)
+
+### 5. NAS Credentials (Optional)
+**Only add these if your photos are NOT already mounted to Unraid.** If you mapped `/data/images` to a local folder or Unassigned Device in Step 2, skip these:
+*   `SMB_HOST`, `SMB_USERNAME`, `SMB_PASSWORD`, `SMB_SHARES`
+
 ---
 
-## Option 2: Using MariaDB (Optional)
+## Option 2: Docker CLI (Standard Linux)
 
-By default, Eyeris uses a built-in SQLite database. For larger collections, you can use an external MariaDB/MySQL server.
+The easiest way to run Eyeris on generic Linux or Windows systems.
 
-### Configuration:
-Add these variables to your Docker container:
-*   **`DB_HOST`**: IP of your MariaDB server.
-*   **`DB_PORT`**: `3306` (default).
-*   **`DB_USER`**: Your DB username.
-*   **`DB_PASSWORD`**: Your DB password.
-*   **`DB_NAME`**: `eyeris` (ensure this database exists).
-
----
-
-## Option 3: Docker CLI (Standard Linux)
-
+### CPU Version
 ```bash
 docker run -d \
   --name eyeris \
@@ -89,8 +90,13 @@ docker run -d \
   ghcr.io/vonhex/eyeris:latest
 ```
 
+### GPU Version (NVIDIA)
+Add the `--gpus all` flag and environment variables to the command above.
+
 ---
 
 ## Post-Installation
 
-On first load, Eyeris auto-generates a login with the default password **`eyeris`**. Change your password immediately via **Settings**.
+On first load, Eyeris auto-generates a login with the default password **`eyeris`**. 
+
+**Important:** Change your password immediately via **Settings → Change Password**. There is no multi-user support — one password controls all access.
