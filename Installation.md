@@ -23,7 +23,7 @@ Since Eyeris is in early release, you will need to add it manually to your Unrai
 ### 1. Create the Container
 1. Go to the **Docker** tab in Unraid.
 2. Click **Add Container** at the bottom.
-3. **CRITICAL:** Toggle the **Advanced View** switch in the top right corner to ensure all fields (like WebUI) are visible.
+3. **CRITICAL:** Toggle the **Advanced View** switch in the top right corner.
 4. Set **Name** to `eyeris`.
 5. Set **Repository** to `ghcr.io/vonhex/eyeris:latest`.
 6. Set **WebUI** to `http://[IP]:[PORT:8000]`.
@@ -46,16 +46,22 @@ Click **Add another Path, Port, Variable, Label or Device** for each of these:
     *   Container Port: `8000`
     *   Host Port: `8000`
 
-### 4. Configure Variables
-Add these Variables to set permissions and NAS credentials:
-*   `PUID` = `99`
-*   `PGID` = `100`
-*   `SMB_HOST` = (Your NAS IP)
-*   `SMB_USERNAME` = (Your NAS User)
-*   `SMB_PASSWORD` = (Your NAS Password)
-*   `SMB_SHARES` = (Comma-separated share names, e.g. `photos,home`)
+### 4. GPU Acceleration (Optional)
+If you want to use your GPU for face detection, add the following based on your hardware:
 
-> **Note:** If your photos are already mounted via **Unassigned Devices** and mapped to `/data/images`, you can leave the `SMB_*` variables empty.
+#### NVIDIA Users:
+*   **Extra Parameters** (near the top): `--gpus all`
+*   **Variable**: `NVIDIA_VISIBLE_DEVICES` = `all`
+*   **Variable**: `NVIDIA_DRIVER_CAPABILITIES` = `all`
+*   *Note: Requires "NVIDIA Container Toolkit" plugin installed on Unraid.*
+
+#### Intel / AMD iGPU Users:
+*   **Extra Parameters**: `--device /dev/dri:/dev/dri`
+*   *Note: This allows the container to access the render nodes for hardware-accelerated processing.*
+
+### 5. NAS Credentials (Optional)
+**Only add these if your photos are NOT already mounted to Unraid.** If you mapped `/data/images` to a local folder in Step 2, you can skip these entirely:
+*   `SMB_HOST`, `SMB_USERNAME`, `SMB_PASSWORD`, `SMB_SHARES`
 
 ---
 
@@ -78,7 +84,7 @@ docker run -d \
 ```
 
 ### GPU Version (NVIDIA)
-Add the `--gpus all` flag to the command above. Eyeris will automatically detect CUDA and switch to GPU processing for face detection.
+Add the `--gpus all` flag and environment variables to the command above.
 
 ---
 
