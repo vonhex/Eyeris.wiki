@@ -34,7 +34,7 @@ Click **Add another Path, Port, Variable, Label or Device** for each of these:
 *   **Path: Media Storage**
     *   Container Path: `/data/images`
     *   Host Path: `/mnt/user/Pictures/` (or your Unassigned Device path like `/mnt/disks/Photos`)
-    *   **Access Mode:** Choose **Read/Write - Slave** if using an Unassigned Device / NAS mount. This ensures the container maintains connection to the mount.
+    *   **Access Mode:** Choose **Read/Write - Slave** if using an Unassigned Device / NAS mount.
 *   **Path: Thumbnails**
     *   Container Path: `/data/thumbnails`
     *   Host Path: `/mnt/user/appdata/eyeris/thumbnails`
@@ -51,26 +51,31 @@ Click **Add another Path, Port, Variable, Label or Device** for each of these:
 If you want to use your GPU for face detection, add the following based on your hardware:
 
 #### NVIDIA Users:
-*   **Extra Parameters** (near the top): `--gpus all`
+*   **Extra Parameters**: `--gpus all`
 *   **Variable**: `NVIDIA_VISIBLE_DEVICES` = `all`
 *   **Variable**: `NVIDIA_DRIVER_CAPABILITIES` = `all`
-*   *Note: Requires "NVIDIA Container Toolkit" plugin installed on Unraid.*
 
 #### Intel / AMD iGPU Users:
 *   **Extra Parameters**: `--device /dev/dri:/dev/dri`
-*   *Note: This allows the container to access the render nodes for hardware-accelerated processing.*
-
-### 5. NAS Credentials (Optional)
-**Only add these if your photos are NOT already mounted to Unraid.** If you mapped `/data/images` to a local folder in Step 2, you can skip these entirely:
-*   `SMB_HOST`, `SMB_USERNAME`, `SMB_PASSWORD`, `SMB_SHARES`
 
 ---
 
-## Option 2: Docker CLI (Standard Linux)
+## Option 2: Using MariaDB (Optional)
 
-The easiest way to run Eyeris on generic Linux or Windows systems.
+By default, Eyeris uses a built-in SQLite database. For larger collections, you can use an external MariaDB/MySQL server.
 
-### CPU Version
+### Configuration:
+Add these variables to your Docker container:
+*   **`DB_HOST`**: IP of your MariaDB server.
+*   **`DB_PORT`**: `3306` (default).
+*   **`DB_USER`**: Your DB username.
+*   **`DB_PASSWORD`**: Your DB password.
+*   **`DB_NAME`**: `eyeris` (ensure this database exists).
+
+---
+
+## Option 3: Docker CLI (Standard Linux)
+
 ```bash
 docker run -d \
   --name eyeris \
@@ -84,34 +89,8 @@ docker run -d \
   ghcr.io/vonhex/eyeris:latest
 ```
 
-### GPU Version (NVIDIA)
-Add the `--gpus all` flag and environment variables to the command above.
-
----
-
-## Option 3: Install Script (Native Linux)
-
-A streamlined script for native Linux installations (Ubuntu, Debian, Fedora).
-
-```bash
-# Download latest release
-curl -fsSL https://github.com/vonhex/Eyeris/releases/latest/download/eyeris-latest.tar.gz | tar -xz
-cd eyeris-*
-
-# Install (creates venv, installs deps, sets up .env)
-./install.sh
-
-# Edit your NAS settings
-nano .env
-
-# Start
-./start.sh
-```
-
 ---
 
 ## Post-Installation
 
-On first load, Eyeris auto-generates a login with the default password **`eyeris`**. 
-
-**Important:** Change your password immediately via **Settings → Change Password**. There is no multi-user support — one password controls all access.
+On first load, Eyeris auto-generates a login with the default password **`eyeris`**. Change your password immediately via **Settings**.
