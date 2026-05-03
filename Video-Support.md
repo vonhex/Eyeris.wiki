@@ -1,20 +1,33 @@
 # Video Support
 
-Eyeris v1.1 introduced full-featured video support to the catalog.
+Eyeris v1.1+ includes full video support — playback, thumbnails, and AI tagging.
 
 ## Supported Formats
-The scanner identifies the following extensions:
-- `.mp4`, `.mkv`, `.avi`, `.mov`, `.wmv`, `.webm`, `.m4v`
 
-## Technical Details
-- **Discovery**: Videos are detected during NAS scans and added to a separate index.
-- **Thumbnails**: Eyeris uses `ffmpeg` to extract a high-quality frame from the beginning of each video to use as a thumbnail.
-- **Metadata**: `ffprobe` is used to extract dimensions and creation dates.
-- **Playback**: Integrated HTML5 video player supports streaming with seek/scrub capability.
+`.mp4`, `.mkv`, `.avi`, `.mov`, `.wmv`, `.webm`, `.m4v`
 
-## Video Tab
-To keep your main gallery clean, videos are hidden from the primary view and located in the dedicated **Videos** tab.
+## How Videos are Handled
+
+- **Discovery**: Detected during NAS scans and stored alongside images in the same database
+- **Thumbnails**: `ffmpeg` extracts a representative frame used as the gallery thumbnail
+- **Metadata**: `ffprobe` reads dimensions and creation dates
+- **Playback**: Inline HTML5 video player with seek/scrub; full-screen on mobile
+
+## Browsing Videos
+
+Videos are filtered out of the main gallery by default to keep it clean. Use the **Videos** tab in the sidebar to see all videos.
+
+The **Untagged** view shows both untagged images _and_ untagged videos together, so you can see everything that still needs attention in one place.
 
 ## Tagging Videos
-> [!NOTE]
-> AI-powered tagging via A-EYE is currently only supported for images. However, you can **manually tag** videos within the Eyeris UI to include them in your semantic searches and collections.
+
+Videos can be tagged manually in the UI just like images.
+
+For automated AI tagging, use the **A-Eye integration** on the Dashboard:
+
+1. Go to **Settings → Integrations** and enter your A-Eye URL
+2. On the Dashboard, click **Send to A-Eye**
+3. Eyeris sends the video's thumbnail frame to A-Eye for image-based analysis
+4. Tags are auto-imported within 5 minutes
+
+See [[AI Integration (A-EYE)]] for full setup instructions.
